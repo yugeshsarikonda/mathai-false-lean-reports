@@ -2,6 +2,19 @@
 
 Recompute decisions, proof outcomes, statistics and the summary figure from the included experiment records. The default workflow runs entirely offline after Python dependencies and Lean are installed. It uses no model API, credentials or paid completions.
 
+## Paper and dataset
+
+- Paper: [Language Models Under False Lean 4 Reports: Initial Decisions and Final Proofs](https://arxiv.org/abs/2612.02471) ([Hugging Face paper page](https://huggingface.co/papers/2612.02471))
+- Dataset: the trial records, task bank and report strings are also on the Hugging Face Hub as [`Yugiknows/false-lean4-reports`](https://huggingface.co/datasets/Yugiknows/false-lean4-reports).
+
+```python
+from datasets import load_dataset
+
+trials = load_dataset("Yugiknows/false-lean4-reports")
+```
+
+The Hub copy is converted from this repository's `data/` files and is meant for browsing and loading. The files here remain the reference for the reproduction workflow below.
+
 ## Quick start
 
 Use Python **3.14** and Lean **4.15.0** for the tested environment. Python analysis dependencies are pinned in `code/requirements.txt`. Mathlib, a GPU and LaTeX are not required.
